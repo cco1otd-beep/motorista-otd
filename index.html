@@ -314,8 +314,8 @@ const C = {
     {nome:'Alessandro', quem:'Hunter · atendimento seg a sex, 8h às 17h20', obs:'Dúvidas sobre acerto de viagem. Canhoto pode mandar a qualquer hora.', tel:'41995071319', wa:'41995071319'}
   ],
   rh: [
-    {nome:'Sabrina', quem:'RH', tel:'41998969892', wa:'41998969892'},
-    {nome:'João', quem:'RH', tel:'41998960175', wa:'41998960175'}
+    {nome:'João', quem:'RH', obs:'Holerite, pagamento e todos os assuntos do RH', tel:'41998960175', wa:'41998960175'},
+    {nome:'Sabrina', quem:'RH', obs:'Só se o João não responder', tel:'41998969892', wa:'41998969892'}
   ]
 };
 /* Horário comercial (abastecimento e documentos): seg a sex, 8h00 às 17h20 */
@@ -426,7 +426,7 @@ const RHW=C.rh[0].wa;
 document.getElementById('c-rh').innerHTML=RH.map(r=>
   '<a class="go" href="'+esc(waUrl(RHW,r.msg))+'"><span class="n">'+WA+'</span><span>'+esc(r.t)+'<span style="display:block;font:500 18px -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--soft)">'+esc(r.s)+'</span></span><span class="arr">›</span></a>'
 ).join('')+C.rh.map(c=>card(c)).join('');
-document.getElementById('rh-note').textContent='O assunto abre o WhatsApp da Sabrina com a mensagem pronta. É só colocar seu nome e enviar.';
+document.getElementById('rh-note').textContent='O assunto abre o WhatsApp do João com a mensagem pronta. É só colocar seu nome e enviar.';
 
 document.getElementById('c-steps').innerHTML=STEPS.map(s=>'<div class="card step"><h3><i>'+s.i+'</i>'+esc(s.t)+'</h3><ol>'+s.p.map(x=>'<li><span>'+x+'</span></li>').join('')+'</ol></div>').join('');
 document.getElementById('c-mlist').innerHTML=MACROS.map((m,i)=>'<li><i>'+String(i+1).padStart(2,'0')+'</i>'+esc(m)+'</li>').join('');
