@@ -96,12 +96,11 @@ a{color:inherit}
 .chips{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:8px}
 .chips li{display:flex;align-items:center;gap:10px;background:var(--p);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:19px;font-weight:700}
 .chips li::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--o)}
-.shot{display:flex;align-items:center;gap:18px;min-height:130px;padding:18px 22px;border-radius:22px;background:var(--o);color:#fff;cursor:pointer;box-shadow:0 0 28px var(--og);margin-bottom:16px}
+.shot{text-decoration:none;display:flex;align-items:center;gap:18px;min-height:130px;padding:18px 22px;border-radius:22px;background:var(--o);color:#fff;cursor:pointer;box-shadow:0 0 28px var(--og);margin-bottom:16px}
 .shot .si{flex:none;width:78px;height:78px;border-radius:50%;background:rgba(0,0,0,.18);display:grid;place-items:center}
 .shot .si svg{width:48px;height:48px}
 .shot b{display:block;font-size:clamp(28px,7vw,36px);line-height:1;font-weight:800}
 .shot small{display:block;font-size:18px;margin-top:6px;opacity:.95}
-#prev-img{display:block;width:100%;max-height:60vh;object-fit:contain;border-radius:16px;border:1px solid var(--line);background:#000;margin-bottom:12px}
 .limite{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;margin:6px 0 20px;padding:20px 18px 18px;border-radius:22px;background:linear-gradient(180deg,rgba(241,85,63,.22),rgba(241,85,63,.08));border:3px solid #F1553F;box-shadow:0 0 30px rgba(241,85,63,.25)}
 .limite .lt{font-size:22px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:#FFB4A8}
 .limite .lv{font-size:clamp(84px,24vw,120px);line-height:1;font-weight:900;color:#fff;font-variant-numeric:tabular-nums}
@@ -169,18 +168,15 @@ a{color:inherit}
 
 <section id="v-canhoto" class="view wrap" hidden>
   <div class="head"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"><path d="M6 16h8l4-6h12l4 6h8v24H6z"/><circle cx="24" cy="27" r="7"/></svg></span><h2>Canhoto</h2></div>
-  <p class="hint">Tire a foto do canhoto e mande para o Hunter. Pode mandar <b>a qualquer hora, 24 horas</b>.</p>
-  <label class="shot" for="cam"><span class="si"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"><path d="M6 16h8l4-6h12l4 6h8v24H6z"/><circle cx="24" cy="27" r="7"/></svg></span><span><b>Enviar canhoto</b><small>24 horas · toque para abrir a câmera</small></span></label>
-  <input id="cam" type="file" accept="image/*" capture="environment" hidden>
-  <div id="prev-box" hidden>
-    <img id="prev-img" alt="Foto do canhoto">
-    <p class="hint" id="prev-hint">A foto ficou boa e dá para ler? Então toque em <b>Mandar no WhatsApp</b> e escolha o <b>Alessandro</b>.</p>
-    <div class="btns">
-      <label class="btn" for="cam" style="background:var(--p3);color:var(--ink);border:1px solid var(--line)">Tirar de novo</label>
-      <button class="btn wa" id="send">Mandar no WhatsApp</button>
-    </div>
-  </div>
-  <p class="sec">Hunter</p>
+  <p class="hint">Mande a foto do canhoto para o Hunter. Pode mandar <b>a qualquer hora, 24 horas</b>.</p>
+  <a class="shot" id="shot" href="#canhoto"><span class="si"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"><path d="M6 16h8l4-6h12l4 6h8v24H6z"/><circle cx="24" cy="27" r="7"/></svg></span><span><b>Enviar canhoto</b><small>Abre direto a conversa do Hunter</small></span></a>
+  <div class="card step"><h3>Como mandar</h3><ol>
+    <li><span>Toque em <b>Enviar canhoto</b>. O WhatsApp abre na conversa do Hunter.</span></li>
+    <li><span>Na conversa, toque na <b>câmera</b> do WhatsApp, ao lado de onde escreve.</span></li>
+    <li><span>Tire a foto do canhoto e confira se dá para ler.</span></li>
+    <li><span>Toque em <b>Enviar</b>.</span></li>
+  </ol></div>
+  <p class="sec" style="margin-top:22px">Hunter</p>
   <div class="cards" id="c-hunter"></div>
 </section>
 
@@ -411,24 +407,9 @@ tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight')goTo(cur()+1);if(e.key
 /* botão Monitoramento fixo: abre a escolha da operação */
 const sos=document.getElementById('sos');sos.href='#monitoramento';document.getElementById('sos-t').textContent='24 horas';
 
-/* canhoto: câmera + compartilhar no WhatsApp */
+/* canhoto: abre direto a conversa do Hunter no WhatsApp */
 document.getElementById('c-hunter').innerHTML=C.hunter.map(c=>card(c)).join('');
-const HUNTER=C.hunter[0].wa, MSG_C='Olá Alessandro, segue o canhoto. Motorista: ____ Placa: ____';
-let foto=null;
-const cam=document.getElementById('cam'), pbox=document.getElementById('prev-box'), pimg=document.getElementById('prev-img');
-cam.addEventListener('change',()=>{
-  const f=cam.files&&cam.files[0]; if(!f)return;
-  foto=f; try{URL.revokeObjectURL(pimg.src)}catch(e){}
-  pimg.src=URL.createObjectURL(f); pbox.hidden=false;
-  pbox.scrollIntoView({behavior:'smooth',block:'start'});
-});
-document.getElementById('send').addEventListener('click',async()=>{
-  if(foto&&navigator.canShare&&navigator.canShare({files:[foto]})){
-    try{await navigator.share({files:[foto],text:MSG_C});return;}catch(e){if(e&&e.name==='AbortError')return;}
-  }
-  document.getElementById('prev-hint').innerHTML='Vai abrir a conversa com o Alessandro. Lá, toque no <b>clipe</b> ou na <b>câmera</b> e mande a foto.';
-  location.href=waUrl(HUNTER,MSG_C);
-});
+document.getElementById('shot').href=waUrl(C.hunter[0].wa,'Olá, segue o canhoto. Motorista: ____ Placa: ____');
 
 /* navegação por #nome */
 const VIEWS=['inicio','operacao','frota','abastecimento','rh','canhoto','macros','cuidados','monitoramento'];
