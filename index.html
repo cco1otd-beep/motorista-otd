@@ -60,6 +60,7 @@ a{color:inherit}
     <a class="tile" href="#frota"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#F0800E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 8a9 9 0 0 0-8 12L9 33a4 4 0 0 0 6 6l13-13a9 9 0 0 0 12-8l-6 3-4-4 3-6z"/></svg></span><span><b>Frota</b><small>Manutenção do caminhão</small></span><span class="arr">›</span></a>
     <a class="tile" href="#abastecimento"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#F0800E" stroke-width="4" stroke-linejoin="round"><rect x="9" y="7" width="20" height="34" rx="3"/><rect x="13" y="12" width="12" height="9" fill="#F0800E"/><path d="M29 18h5l5 5v14a3 3 0 0 1-6 0v-7h-4" stroke-linecap="round"/><path d="M6 41h26"/></svg></span><span><b>Abastecimento</b><small>Para abastecer o caminhão</small></span><span class="arr">›</span></a>
     <a class="tile" href="#rh"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#F0800E" stroke-width="4" stroke-linecap="round"><circle cx="24" cy="15" r="8" fill="#F0800E"/><path d="M8 42c2-9 8-13 16-13s14 4 16 13"/></svg></span><span><b>RH</b><small>Holerite, pagamento e outros</small></span><span class="arr">›</span></a>
+    <a class="tile" href="#canhoto"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#F0800E" stroke-width="4" stroke-linejoin="round"><path d="M6 16h8l4-6h12l4 6h8v24H6z"/><circle cx="24" cy="27" r="7"/></svg></span><span><b>Canhoto</b><small>Enviar canhoto e acerto de viagem</small></span><span class="arr">›</span></a>
   </nav>
 </main>
 
@@ -95,6 +96,12 @@ a{color:inherit}
 .chips{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:8px}
 .chips li{display:flex;align-items:center;gap:10px;background:var(--p);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:19px;font-weight:700}
 .chips li::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--o)}
+.shot{display:flex;align-items:center;gap:18px;min-height:130px;padding:18px 22px;border-radius:22px;background:var(--o);color:#fff;cursor:pointer;box-shadow:0 0 28px var(--og);margin-bottom:16px}
+.shot .si{flex:none;width:78px;height:78px;border-radius:50%;background:rgba(0,0,0,.18);display:grid;place-items:center}
+.shot .si svg{width:48px;height:48px}
+.shot b{display:block;font-size:clamp(28px,7vw,36px);line-height:1;font-weight:800}
+.shot small{display:block;font-size:18px;margin-top:6px;opacity:.95}
+#prev-img{display:block;width:100%;max-height:60vh;object-fit:contain;border-radius:16px;border:1px solid var(--line);background:#000;margin-bottom:12px}
 .warn{margin-top:14px;padding:14px 16px;border-radius:14px;background:rgba(240,128,14,.10);border:1px solid rgba(240,128,14,.45);font-size:19px;line-height:1.35}
 .warn b{color:var(--ol)}
 .posto{display:flex;align-items:center;gap:14px}
@@ -147,6 +154,23 @@ a{color:inherit}
   <div class="warn"><b>Fora da base:</b> só nos postos autorizados <b>TruckPag</b> abaixo, com limite de <b>200 litros</b>.</div>
   <p class="sec">Postos autorizados TruckPag</p>
   <div class="cards" id="c-postos"></div>
+</section>
+
+<section id="v-canhoto" class="view wrap" hidden>
+  <div class="head"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"><path d="M6 16h8l4-6h12l4 6h8v24H6z"/><circle cx="24" cy="27" r="7"/></svg></span><h2>Canhoto</h2></div>
+  <p class="hint">Tire a foto do canhoto e mande para o Hunter.</p>
+  <label class="shot" for="cam"><span class="si"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"><path d="M6 16h8l4-6h12l4 6h8v24H6z"/><circle cx="24" cy="27" r="7"/></svg></span><span><b>Enviar canhoto</b><small>Toque para abrir a câmera</small></span></label>
+  <input id="cam" type="file" accept="image/*" capture="environment" hidden>
+  <div id="prev-box" hidden>
+    <img id="prev-img" alt="Foto do canhoto">
+    <p class="hint" id="prev-hint">A foto ficou boa e dá para ler? Então toque em <b>Mandar no WhatsApp</b> e escolha o <b>Alessandro</b>.</p>
+    <div class="btns">
+      <label class="btn" for="cam" style="background:var(--p3);color:var(--ink);border:1px solid var(--line)">Tirar de novo</label>
+      <button class="btn wa" id="send">Mandar no WhatsApp</button>
+    </div>
+  </div>
+  <p class="sec">Hunter</p>
+  <div class="cards" id="c-hunter"></div>
 </section>
 
 <section id="v-rh" class="view wrap" hidden>
@@ -242,6 +266,9 @@ const C = {
   abastecimento: {nome:'Suellen', quem:'Abastecimento · seg a sex, 8h às 17h20', tel:'41999481192', wa:'41999481192'},
   docs: {nome:'Suellen', quem:'Documentos do veículo · seg a sex, 8h às 17h20', tel:'41997889636', wa:'41997889636'},
   monitoramento: {nome:'Monitoramento', quem:'Depois das 17h20, sábado e domingo', tel:MON, wa:MON},
+  hunter: [
+    {nome:'Alessandro', quem:'Hunter', obs:'Envio de canhotos e dúvidas sobre acerto de viagem', tel:'41995071319', wa:'41995071319'}
+  ],
   rh: [
     {nome:'Sabrina', quem:'RH', tel:'41998969892', wa:'41998969892'},
     {nome:'João', quem:'RH', tel:'41998960175', wa:'41998960175'}
@@ -371,8 +398,27 @@ tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight')goTo(cur()+1);if(e.key
 /* botão Monitoramento fixo: abre a escolha da operação */
 const sos=document.getElementById('sos');sos.href='#monitoramento';document.getElementById('sos-t').textContent='24 horas';
 
+/* canhoto: câmera + compartilhar no WhatsApp */
+document.getElementById('c-hunter').innerHTML=C.hunter.map(c=>card(c)).join('');
+const HUNTER=C.hunter[0].wa, MSG_C='Olá Alessandro, segue o canhoto. Motorista: ____ Placa: ____';
+let foto=null;
+const cam=document.getElementById('cam'), pbox=document.getElementById('prev-box'), pimg=document.getElementById('prev-img');
+cam.addEventListener('change',()=>{
+  const f=cam.files&&cam.files[0]; if(!f)return;
+  foto=f; try{URL.revokeObjectURL(pimg.src)}catch(e){}
+  pimg.src=URL.createObjectURL(f); pbox.hidden=false;
+  pbox.scrollIntoView({behavior:'smooth',block:'start'});
+});
+document.getElementById('send').addEventListener('click',async()=>{
+  if(foto&&navigator.canShare&&navigator.canShare({files:[foto]})){
+    try{await navigator.share({files:[foto],text:MSG_C});return;}catch(e){if(e&&e.name==='AbortError')return;}
+  }
+  document.getElementById('prev-hint').innerHTML='Vai abrir a conversa com o Alessandro. Lá, toque no <b>clipe</b> ou na <b>câmera</b> e mande a foto.';
+  location.href=waUrl(HUNTER,MSG_C);
+});
+
 /* navegação por #nome */
-const VIEWS=['inicio','operacao','frota','abastecimento','rh','macros','cuidados','monitoramento'];
+const VIEWS=['inicio','operacao','frota','abastecimento','rh','canhoto','macros','cuidados','monitoramento'];
 const PARENT={macros:'operacao',cuidados:'operacao'};
 const show=()=>{
   let v=location.hash.slice(1);if(!VIEWS.includes(v))v='inicio';
