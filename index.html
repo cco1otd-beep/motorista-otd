@@ -106,12 +106,11 @@ a{color:inherit}
 <section id="v-operacao" class="view wrap" hidden>
   <div class="head"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M10 28v-6a14 14 0 0 1 28 0v6"/><rect x="6" y="26" width="9" height="13" rx="3" fill="#fff"/><rect x="33" y="26" width="9" height="13" rx="3" fill="#fff"/></svg></span><h2>Operação</h2></div>
   <p class="hint">Fale com a operação ou veja como mandar as macros.</p>
-  <div class="cards" id="c-operacao"></div>
   <p class="sec">Monitoramento 24 horas</p>
-  <p class="hint">O monitoramento cuida de:</p>
-  <ul class="chips"><li>Emissão de documentos</li><li>Desbloqueio do veículo</li><li>Agendamentos</li><li>Dúvidas da viagem</li></ul>
   <p class="hint">Escolha a sua operação.</p>
   <div class="cards" id="c-mon-op"></div>
+  <p class="sec">Coordenação e gerência</p>
+  <div class="cards" id="c-operacao"></div>
   <p class="sec">Bloqueio ou sinistro</p>
   <p class="hint">Fale direto com a Raster, 24 horas.</p>
   <div class="cards" id="c-raster-op"></div>
@@ -133,9 +132,7 @@ a{color:inherit}
 
 <section id="v-monitoramento" class="view wrap" hidden>
   <div class="head"><span class="ic"><svg viewBox="0 0 24 24" fill="#fff" style="width:32px;height:32px"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><h2>Monitoramento</h2></div>
-  <p class="hint">24 horas, todos os dias. Fale com o monitoramento para:</p>
-  <ul class="chips"><li>Emissão de documentos</li><li>Desbloqueio do veículo</li><li>Agendamentos</li><li>Dúvidas da viagem</li></ul>
-  <p class="hint">Escolha a sua operação.</p>
+  <p class="hint">24 horas, todos os dias. Escolha a sua operação.</p>
   <div class="cards" id="c-mon"></div>
   <p class="sec">Bloqueio ou sinistro</p>
   <p class="hint">Fale direto com a Raster, 24 horas.</p>
@@ -231,9 +228,9 @@ const C = {
     {nome:'Jonas', quem:'Gerência da operação', obs:'Bens de Consumo e Latas', tel:'41998962834', wa:'41998962834'}
   ],
   mon: [
-    {nome:'Bens de Consumo', quem:'Monitoramento 24 horas', tel:MON, wa:MON},
-    {nome:'Latas', quem:'Monitoramento 24 horas', tel:'41995071065', wa:'41995071065'},
-    {nome:'Prancha', quem:'Monitoramento 24 horas', tel:'41988624999', wa:'41988624999'}
+    {nome:'Bens de Consumo', quem:'Monitoramento 24 horas', obs:'Emissão de documentos, desbloqueio do veículo, agendamentos e dúvidas da viagem', tel:MON, wa:MON},
+    {nome:'Latas', quem:'Monitoramento 24 horas', obs:'Emissão de documentos, desbloqueio do veículo, agendamentos e dúvidas da viagem', tel:'41995071065', wa:'41995071065'},
+    {nome:'Prancha', quem:'Monitoramento 24 horas', obs:'Emissão de documentos, desbloqueio do veículo, agendamentos e dúvidas da viagem', tel:'41988624999', wa:'41988624999'}
   ],
   raster: [
     {nome:'Raster · Central 24h', quem:'Gerenciadora de risco', obs:'Veículo bloqueado, sinistro, roubo ou acidente', tel:'4930119400', wa:'49999136074'}
