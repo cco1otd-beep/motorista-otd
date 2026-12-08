@@ -102,6 +102,12 @@ a{color:inherit}
 .shot b{display:block;font-size:clamp(28px,7vw,36px);line-height:1;font-weight:800}
 .shot small{display:block;font-size:18px;margin-top:6px;opacity:.95}
 #prev-img{display:block;width:100%;max-height:60vh;object-fit:contain;border-radius:16px;border:1px solid var(--line);background:#000;margin-bottom:12px}
+.limite{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;margin:6px 0 20px;padding:20px 18px 18px;border-radius:22px;background:linear-gradient(180deg,rgba(241,85,63,.22),rgba(241,85,63,.08));border:3px solid #F1553F;box-shadow:0 0 30px rgba(241,85,63,.25)}
+.limite .lt{font-size:22px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:#FFB4A8}
+.limite .lv{font-size:clamp(84px,24vw,120px);line-height:1;font-weight:900;color:#fff;font-variant-numeric:tabular-nums}
+.limite .lv small{font-size:.32em;font-weight:800;color:#FFB4A8}
+.limite .ls{font-size:19px;line-height:1.35;max-width:24em;margin-top:6px}
+.limite .ls b{color:#FFB4A8}
 .warn{margin-top:14px;padding:14px 16px;border-radius:14px;background:rgba(240,128,14,.10);border:1px solid rgba(240,128,14,.45);font-size:19px;line-height:1.35}
 .warn b{color:var(--ol)}
 .posto{display:flex;align-items:center;gap:14px}
@@ -148,10 +154,15 @@ a{color:inherit}
 
 <section id="v-abastecimento" class="view wrap" hidden>
   <div class="head"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"><rect x="9" y="7" width="20" height="34" rx="3"/><path d="M29 18h5l5 5v14a3 3 0 0 1-6 0v-7h-4" stroke-linecap="round"/></svg></span><h2>Abastecimento</h2></div>
+  <div class="limite" role="note">
+    <span class="lt">Fora da base, o limite é</span>
+    <span class="lv">200<small> litros</small></span>
+    <span class="ls">Por abastecimento, só nos postos <b>TruckPag</b> autorizados. <b>Mais que isso não é autorizado.</b></span>
+  </div>
   <p class="hint" id="ab-hint"></p>
   <div class="cards" id="c-abastecimento"></div>
   <div class="warn"><b>Primeiro:</b> abasteça na <b>Matriz (São José dos Pinhais/PR)</b> ou na <b>Filial de Jundiaí/SP</b>.</div>
-  <div class="warn"><b>Fora da base:</b> só nos postos autorizados <b>TruckPag</b> abaixo, com limite de <b>200 litros</b>.</div>
+  <div class="warn"><b>Fora da base:</b> só nos postos autorizados <b>TruckPag</b> abaixo, até <b>200 litros</b>.</div>
   <p class="sec">Postos autorizados TruckPag</p>
   <div class="cards" id="c-postos"></div>
 </section>
