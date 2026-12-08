@@ -67,6 +67,7 @@ a{color:inherit}
 </style>
 <main id="v-inicio" class="view wrap">
   <nav class="tiles" aria-label="Assuntos">
+    <a class="tile sos-t" href="#acidente"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6 44 40H4z"/><path d="M24 19v10"/><circle cx="24" cy="34" r="1.5" fill="#fff"/></svg></span><span><b>Acidente ou sinistro</b><small>Também problema de saúde na viagem</small></span><span class="arr">›</span></a>
     <a class="tile" href="#operacao"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#F0800E" stroke-width="4" stroke-linecap="round"><path d="M10 28v-6a14 14 0 0 1 28 0v6"/><rect x="6" y="26" width="9" height="13" rx="3" fill="#F0800E"/><rect x="33" y="26" width="9" height="13" rx="3" fill="#F0800E"/><path d="M38 39c0 4-4 5-10 5"/></svg></span><span><b>Operação</b><small>Contatos e macros da viagem</small></span><span class="arr">›</span></a>
     <a class="tile" href="#frota"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#F0800E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 8a9 9 0 0 0-8 12L9 33a4 4 0 0 0 6 6l13-13a9 9 0 0 0 12-8l-6 3-4-4 3-6z"/></svg></span><span><b>Frota</b><small>Manutenção do caminhão</small></span><span class="arr">›</span></a>
     <a class="tile" href="#abastecimento"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#F0800E" stroke-width="4" stroke-linejoin="round"><rect x="9" y="7" width="20" height="34" rx="3"/><rect x="13" y="12" width="12" height="9" fill="#F0800E"/><path d="M29 18h5l5 5v14a3 3 0 0 1-6 0v-7h-4" stroke-linecap="round"/><path d="M6 41h26"/></svg></span><span><b>Abastecimento</b><small>Para abastecer o caminhão</small></span><span class="arr">›</span></a>
@@ -118,6 +119,17 @@ a{color:inherit}
 .limite .lv small{font-size:.32em;font-weight:800;color:#FFB4A8}
 .limite .ls{font-size:19px;line-height:1.35;max-width:24em;margin-top:6px}
 .limite .ls b{color:#FFB4A8}
+.tile.sos-t{background:linear-gradient(180deg,rgba(241,85,63,.30),rgba(241,85,63,.14));border-color:#F1553F;border-left-color:#F1553F}
+.tile.sos-t .ic{background:#F1553F;border-color:#F1553F}
+.tile.sos-t small{color:#FFD0C8}
+.tile.sos-t .arr{color:#FF8B7A}
+@media(min-width:720px){.tiles .tile.sos-t{grid-column:1/-1;min-height:120px}}
+.warn.red{background:rgba(241,85,63,.14);border-color:#F1553F;margin:0 0 14px}
+.warn.red b{color:#FFB4A8}
+.e3{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px}
+.eb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:110px;border-radius:16px;background:#F1553F;color:#fff;text-decoration:none;text-align:center;padding:10px 6px;box-shadow:var(--sh)}
+.eb b{font-size:clamp(34px,10vw,46px);line-height:1;font-weight:900}
+.eb span{font-size:17px;font-weight:700;line-height:1.15}
 .warn{margin-top:14px;padding:14px 16px;border-radius:14px;background:rgba(240,128,14,.10);border:1px solid rgba(240,128,14,.45);font-size:19px;line-height:1.35}
 .warn b{color:var(--ol)}
 .posto{display:flex;align-items:center;gap:14px}
@@ -189,6 +201,17 @@ a{color:inherit}
   </ol></div>
   <p class="sec" style="margin-top:22px">Hunter</p>
   <div class="cards" id="c-hunter"></div>
+</section>
+
+<section id="v-acidente" class="view wrap" hidden>
+  <div class="head"><span class="ic" style="background:#F1553F;box-shadow:0 0 24px rgba(241,85,63,.45)"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6 44 40H4z"/><path d="M24 19v10"/><circle cx="24" cy="34" r="1.5" fill="#fff"/></svg></span><h2>Acidente ou sinistro</h2></div>
+  <p class="hint">Acidente, sinistro, roubo ou problema de saúde na viagem.</p>
+  <div class="warn red"><b>Tem alguém ferido?</b> Ligue primeiro para o socorro. Depois avise a OTD.</div>
+  <div class="cards e3" id="c-emerg"></div>
+  <p class="sec">Avise a OTD</p>
+  <div class="cards" id="c-seg"></div>
+  <p class="sec">Raster · Central 24h</p>
+  <div class="cards" id="c-raster-ac"></div>
 </section>
 
 <section id="v-rh" class="view wrap" hidden>
@@ -284,6 +307,9 @@ const C = {
   abastecimento: {nome:'Suellen', quem:'Abastecimento · seg a sex, 8h às 17h20', tel:'41999481192', wa:'41999481192'},
   docs: {nome:'Suellen', quem:'Documentos do veículo · seg a sex, 8h às 17h20', tel:'41997889636', wa:'41997889636'},
   monitoramento: {nome:'Monitoramento', quem:'Depois das 17h20, sábado e domingo', tel:MON, wa:MON},
+  seg: [
+    {nome:'Marcos', quem:'Técnico de Segurança', obs:'Acidentes, sinistros ou problema de saúde em viagem', tel:'41996018769', wa:'41996018769'}
+  ],
   hunter: [
     {nome:'Alessandro', quem:'Hunter · atendimento seg a sex, 8h às 17h20', obs:'Dúvidas sobre acerto de viagem. Canhoto pode mandar a qualquer hora.', tel:'41995071319', wa:'41995071319'}
   ],
@@ -422,8 +448,13 @@ const sos=document.getElementById('sos');sos.href='#monitoramento';document.getE
 document.getElementById('c-hunter').innerHTML=C.hunter.map(c=>card(c)).join('');
 document.getElementById('shot').href=waUrl(C.hunter[0].wa,'Olá, segue o canhoto. Motorista: ____ Placa: ____');
 
+/* acidente ou sinistro */
+document.getElementById('c-emerg').innerHTML=[['192','SAMU'],['193','Bombeiros'],['191','PRF']].map(e=>'<a class="eb" href="tel:'+e[0]+'"><b>'+e[0]+'</b><span>'+e[1]+'</span></a>').join('');
+document.getElementById('c-seg').innerHTML=C.seg.map(c=>card(c)).join('')+card(Object.assign({},C.mon[0],{nome:'Monitoramento 24h',quem:'Se não conseguir falar com o Marcos',obs:''}));
+document.getElementById('c-raster-ac').innerHTML=C.raster.map(c=>card(c)).join('');
+
 /* navegação por #nome */
-const VIEWS=['inicio','operacao','frota','abastecimento','rh','canhoto','macros','cuidados','monitoramento'];
+const VIEWS=['inicio','acidente','operacao','frota','abastecimento','rh','canhoto','macros','cuidados','monitoramento'];
 const PARENT={macros:'operacao',cuidados:'operacao'};
 const show=()=>{
   let v=location.hash.slice(1);if(!VIEWS.includes(v))v='inicio';
